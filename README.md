@@ -156,7 +156,7 @@ class TaskService {
     const agent = await this.agentRepository.findOne({ where: { id: taskData.agent_id } });
 
     if (!agent) {
-      throw new CustomError(409, 'Raw', `Task agent with id:${taskData.agent_id} not found.`, null, null)
+      throw new CustomError(404, 'Raw', `Task agent with id:${taskData.agent_id} not found.`, null, null)
     }
 
     const realData = {
@@ -182,7 +182,7 @@ class TaskService {
     const task = await this.taskRepository.findOne({ where: { id }, relations: ['agent'] });
 
     if (!task) {
-      throw new CustomError(409, 'Raw', `Task with id:${id} not found.`, null, null)
+      throw new CustomError(404, 'Raw', `Task with id:${id} not found.`, null, null)
     }
 
     return task;
@@ -192,13 +192,13 @@ class TaskService {
     const task = await this.taskRepository.findOne({ where: { id } });
 
     if (!task) {
-      throw new CustomError(409, 'Raw', `Task with id:${id} not found.`, null, null)
+      throw new CustomError(404, 'Raw', `Task with id:${id} not found.`, null, null)
     }
 
     const agent = await this.agentRepository.findOne({ where: { id: taskData.agent_id } });
 
     if (!agent) {
-      throw new CustomError(409, 'Raw', `Task agent with id:${taskData.agent_id} not found.`, null, null)
+      throw new CustomError(404, 'Raw', `Task agent with id:${taskData.agent_id} not found.`, null, null)
     }
 
     task.agent = agent;
@@ -216,7 +216,7 @@ class TaskService {
     const task = await this.taskRepository.findOne({ where: { id }, relations: ['agent'] });
 
     if (!task) {
-      throw new CustomError(409, 'Raw', `Task with id:${id} not found.`, null, null)
+      throw new CustomError(404, 'Raw', `Task with id:${id} not found.`, null, null)
     }
 
     await this.taskRepository.delete(id);

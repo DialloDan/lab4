@@ -23,7 +23,7 @@ class AgentService {
     const agent = await this.agentRepository.findOne({ where: { id } });
 
     if (!agent) {
-      throw new CustomError(409, 'Raw', `Agent with id:${id} not found.`, null, null)
+      throw new CustomError(404, 'Raw', `Agent with id:${id} not found.`, null, null)
     }
 
     return agent;
@@ -33,7 +33,7 @@ class AgentService {
     const agent = await this.agentRepository.findOne({ where: { id } });
 
     if (!agent) {
-      throw new CustomError(409, 'Raw', `Agent with id:${id} not found.`, null, null)
+      throw new CustomError(404, 'Raw', `Agent with id:${id} not found.`, null, null)
     }
 
     agent.first_name = agentData.first_name;
@@ -54,7 +54,7 @@ class AgentService {
     const agent = await this.agentRepository.findOne({ where: { id } });
 
     if (!agent) {
-      throw new CustomError(409, 'Raw', `Agent with id:${id} not found.`, null, null)
+      throw new CustomError(404, 'Raw', `Agent with id:${id} not found.`, null, null)
     }
 
     await this.taskRepository.delete({ agent: { id } });
