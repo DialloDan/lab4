@@ -39,10 +39,10 @@ class AgentService {
     agent.first_name = agentData.first_name;
     agent.second_name = agentData.second_name;
     agent.patronymic = agentData.patronymic;
-    agent.passport = agentData.passport;
+    if (agentData.passport) agent.passport = agentData.passport;
     agent.telephone = agentData.telephone;
     agent.email = agentData.email;
-    agent.bank_card = agentData.bank_card;
+    if (agent.bank_card) agent.bank_card = agentData.bank_card;
     agent.salary = agentData.salary;
 
     await this.agentRepository.save(agent);

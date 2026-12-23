@@ -6,7 +6,7 @@ import { User } from '../entities/users/User';
 import { Agent } from '../entities/Agent';
 import { Task } from '../entities/Task';
 
-export class lab51793090179138 implements MigrationInterface {
+export class lab51793090179139 implements MigrationInterface {
     public async up(queryRunner: QueryRunner): Promise<void> {
         const userRepository = queryRunner.manager.getRepository(User);
         const agentRepository = queryRunner.manager.getRepository(Agent);
